@@ -137,7 +137,7 @@ public class Main {
                 tipoVeiculo[i] = tipo;
                 horasEntrada[i] = horaEntrada;
                 vagaOcupada[i] = true;
-                System.out.println("Veiculo registrado na vaga:" + (i + 1));
+                System.out.println("Veiculo registrado na vaga: " + (i + 1));
                 return;
             }
         }
@@ -230,8 +230,14 @@ public class Main {
     }
 
     public static void relatorioDiario(String[] placas, boolean[] vagaOcupada, int[] horasEntrada, double[] tarifaBase, double[] tarifaHora) {
+        int totalVeiculos = 0; 
+        for (int i = 0; i < vagaOcupada.length; i++){
+            if (vagaOcupada[i]){
+                totalVeiculos++;
+            }
+
+        System.out.println("\n===== RELATÓRIO DIÁRIO ====="+ totalVeiculos);
 
     }
-
-
+}
 }
