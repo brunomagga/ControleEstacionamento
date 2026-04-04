@@ -236,7 +236,11 @@ public class Main {
                 totalVeiculos++;
             }
 
-        System.out.println("\n===== RELATÓRIO DIÁRIO ====="+ totalVeiculos);
+        System.out.println("\n===== RELATÓRIO DIÁRIO =====");
+        System.out.println("Total de veículos que entraram: " + totalVeiculos);
+        System.out.println("Total de veículos que saíram: " + totalVeiculos);
+        System.out.println("Tempo médio de permanência dos veículos: " + totalVeiculos);
+        System.out.println("Valor total arrecadado: R$ " + totalVeiculos);
 
     }
 }
