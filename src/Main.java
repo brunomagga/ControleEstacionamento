@@ -13,7 +13,7 @@ public class Main {
         int[] horasEntrada = new int[vagasDisponiveis];
         boolean[] vagaOcupada = new boolean[vagasDisponiveis];
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < vagasDisponiveis; i++) {
             placas[i] = "LIVRES";
             tiposVeiculos[i] = "";
             horasEntrada[i] = 0;
@@ -241,13 +241,11 @@ public class Main {
             if (vagaOcupada[i]){
                 totalVeiculos++;
             }
-
+        }
         System.out.println("\n===== RELATÓRIO DIÁRIO =====");
         System.out.println("Total de veículos que entraram: " + totalVeiculos);
         System.out.println("Total de veículos que saíram: " + totalVeiculos);
         System.out.println("Tempo médio de permanência dos veículos: " + totalVeiculos);
         System.out.println("Valor total arrecadado: R$ " + valorTotalArrecadado[0]);
-
-    }
 }
 }
