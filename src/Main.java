@@ -12,6 +12,7 @@ public class Main {
         String[] tiposVeiculos = new String[vagasDisponiveis];
         int[] horasEntrada = new int[vagasDisponiveis];
         boolean[] vagaOcupada = new boolean[vagasDisponiveis];
+        int[] tempoPermanencia = new int[vagasDisponiveis];
 
         for (int i = 0; i < vagasDisponiveis; i++) {
             placas[i] = "LIVRES";
@@ -45,7 +46,7 @@ public class Main {
                     registarVeiculo(sc, placas, tiposVeiculos, horasEntrada, vagaOcupada);
                     break;
                 case 3:
-                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado);
+                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia);
                     break;
                 case 4:
                     relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado);
@@ -147,7 +148,7 @@ public class Main {
     }
 
     public static void registrarSaida(Scanner sc, int[] horasEntrada, String[] placas, String[] tiposVeiculos,
-                                      boolean[] vagaOcupada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado) {
+                                      boolean[] vagaOcupada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia) {
 
         System.out.println("== REGISTRAR SAIDA ==");
 
@@ -169,10 +170,10 @@ public class Main {
         System.out.println("Qual o horario de saida(0-23)");
         int horaSaida = sc.nextInt();
 
-        int tempo;
         if (horaSaida >= horasEntrada[indice]) {
-            tempo = horaSaida - horasEntrada[indice];
-            System.out.println("Tempo que você ficou " + tempo + " horas");
+            tempoPermanencia[0] = horaSaida - horasEntrada[indice];
+            
+            System.out.println("Tempo que você ficou " + tempoPermanencia[0] + " horas");
         } else {
             System.out.println("Hora de saída inválida! Deve ser maior ou igual à hora de entrada.");
             return;
@@ -192,10 +193,10 @@ public class Main {
                 break;
         }
 
-        if (tempo <= 3) {
+        if (tempoPermanencia[indice] <= 3) {
             valor = tarifaBase[tipo];
         } else {
-            valor = tarifaBase[tipo] + (tempo - 3) * tarifaHora[tipo];
+            valor = tarifaBase[tipo] + (tempoPermanencia[indice] - 3) * tarifaHora[tipo];
         }
 
         System.out.println("Opções de pagamento: 1-Cartão, 2-Pix(5% de desconto), 3- Dinheiro");
@@ -221,7 +222,7 @@ public class Main {
         System.out.println("\n===== RESUMO DA SAÍDA =====");
         System.out.println("Placa: " + placas[indice]);
         System.out.println("Tipo do veículo: " + tiposVeiculos[indice]);
-        System.out.println("Tempo de permanência: " + tempo + " horas");
+        System.out.println("Tempo de permanência: " + tempoPermanencia + " horas");
         System.out.println("Valor original: R$ " + valor);
 
         if (opcPagamento == 2) {
