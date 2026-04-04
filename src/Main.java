@@ -82,7 +82,7 @@ public class Main {
         System.out.println("== Registrar Veiculo ==");
 
         System.out.println("Digite a placa do seu veiculo");
-        sc.nextLine();
+        sc.nextLine().toUpperCase();
         String placa = sc.nextLine().trim();
 
         if (placa.isEmpty()) {
@@ -155,11 +155,11 @@ public class Main {
 
         sc.nextLine();
         System.out.println("Qual a placa do seu veiculo");
-        String placaDigitada = sc.nextLine().trim();
+        String placaDigitada = sc.nextLine().trim().toUpperCase();
 
         int indice = -1;
         for (int i = 0; i < placas.length; i++) {
-            if (placas[i].equals(placaDigitada) && vagaOcupada[i]) {
+            if (placas[i].equalsIgnoreCase(placaDigitada) && vagaOcupada[i]) {
                 indice = i;
                 break;
             }
