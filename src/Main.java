@@ -272,7 +272,7 @@ public class Main {
         System.out.println("\n===== RELATÓRIO DIÁRIO =====");
         System.out.println("Total de veículos que entraram: " + totalVeiculos); //done
         System.out.println("Total de veículos que saíram: " + saidasTotais[0]); //pendente
-        System.out.printf("Tempo médio de permanência dos veículos: %.2f horas%n", (tempoPermanencia.length > 0 ? resultado : 0));
+        System.out.printf("Tempo médio de permanência dos veículos: %.2f horas%n", (tempoPermanencia.length > 0 ? resultado : resultado2));
         System.out.println("Valor total arrecadado: R$ " + valorTotalArrecadado[0]); //done
 }
 }
