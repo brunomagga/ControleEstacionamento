@@ -49,7 +49,7 @@ public class Main {
                     registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia);
                     break;
                 case 4:
-                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado);
+                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia);
 
             }
         } while (opc != 6);
@@ -171,9 +171,9 @@ public class Main {
         int horaSaida = sc.nextInt();
 
         if (horaSaida >= horasEntrada[indice]) {
-            tempoPermanencia[0] = horaSaida - horasEntrada[indice];
+            tempoPermanencia[indice] = horaSaida - horasEntrada[indice];
             
-            System.out.println("Tempo que você ficou " + tempoPermanencia[0] + " horas");
+            System.out.println("Tempo que você ficou " + tempoPermanencia[indice] + " horas");
         } else {
             System.out.println("Hora de saída inválida! Deve ser maior ou igual à hora de entrada.");
             return;
@@ -222,7 +222,7 @@ public class Main {
         System.out.println("\n===== RESUMO DA SAÍDA =====");
         System.out.println("Placa: " + placas[indice]);
         System.out.println("Tipo do veículo: " + tiposVeiculos[indice]);
-        System.out.println("Tempo de permanência: " + tempoPermanencia + " horas");
+        System.out.println("Tempo de permanência: " + tempoPermanencia[indice] + " horas");
         System.out.println("Valor original: R$ " + valor);
 
         if (opcPagamento == 2) {
@@ -236,17 +236,31 @@ public class Main {
 
     }
 
-    public static void relatorioDiario(String[] placas, boolean[] vagaOcupada, int[] horasEntrada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado) {
+    public static void relatorioDiario(String[] placas, boolean[] vagaOcupada, int[] horasEntrada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia) {
         int totalVeiculos = 0; 
         for (int i = 0; i < vagaOcupada.length; i++){
             if (vagaOcupada[i]){
                 totalVeiculos++;
             }
         }
+
+        int mediaPermanencia = 0;
+        for(int tempo : tempoPermanencia){
+            mediaPermanencia += tempo;
+        }
+        
+        double resultado = 0;
+        String resultado2 = "";
+        if (tempoPermanencia.length > 0) {
+            resultado = (double) mediaPermanencia / tempoPermanencia.length;
+        } else {
+            resultado2 = "Sem veículos registrados";
+        }
+
         System.out.println("\n===== RELATÓRIO DIÁRIO =====");
-        System.out.println("Total de veículos que entraram: " + totalVeiculos);
-        System.out.println("Total de veículos que saíram: " + totalVeiculos);
-        System.out.println("Tempo médio de permanência dos veículos: " + totalVeiculos);
-        System.out.println("Valor total arrecadado: R$ " + valorTotalArrecadado[0]);
+        System.out.println("Total de veículos que entraram: " + totalVeiculos); //done
+        System.out.println("Total de veículos que saíram: " + totalVeiculos); //pendente
+        System.out.println("Tempo médio de permanência dos veículos: " + (tempoPermanencia.length > 0 ? resultado : resultado2)); //done
+        System.out.println("Valor total arrecadado: R$ " + valorTotalArrecadado[0]); //done
 }
 }
