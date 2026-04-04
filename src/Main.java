@@ -13,6 +13,7 @@ public class Main {
         int[] horasEntrada = new int[vagasDisponiveis];
         boolean[] vagaOcupada = new boolean[vagasDisponiveis];
         int[] tempoPermanencia = new int[vagasDisponiveis];
+        int [] saidasTotais = new int[1];
 
         for (int i = 0; i < vagasDisponiveis; i++) {
             placas[i] = "LIVRES";
@@ -46,10 +47,10 @@ public class Main {
                     registarVeiculo(sc, placas, tiposVeiculos, horasEntrada, vagaOcupada);
                     break;
                 case 3:
-                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia);
+                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia, saidasTotais);
                     break;
                 case 4:
-                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia);
+                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado, tempoPermanencia, saidasTotais);
 
             }
         } while (opc != 6);
@@ -148,7 +149,7 @@ public class Main {
     }
 
     public static void registrarSaida(Scanner sc, int[] horasEntrada, String[] placas, String[] tiposVeiculos,
-                                      boolean[] vagaOcupada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia) {
+                                      boolean[] vagaOcupada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia, int[] saidasTotais) {
 
         System.out.println("== REGISTRAR SAIDA ==");
 
@@ -167,6 +168,7 @@ public class Main {
             System.out.println("Veículo não encontrado ou já saiu!");
             return;
         }
+
         System.out.println("Qual o horario de saida(0-23)");
         int horaSaida = sc.nextInt();
 
@@ -217,7 +219,11 @@ public class Main {
             System.out.println("Seu total ficou " + valor);
             valorTotalArrecadado[0] += valor;
         }
-        
+
+        //int saidas = 0;
+        //for (boolean veiculoSaindo : vagaOcupada){
+          //  if (veiculoSaindo == true){
+            //    saidasTotais[0]++;
 
         System.out.println("\n===== RESUMO DA SAÍDA =====");
         System.out.println("Placa: " + placas[indice]);
@@ -233,10 +239,12 @@ public class Main {
             System.out.println("Valor final pago: R$ " + valor);
         }
         System.out.println("============================\n");
+        
+        saidasTotais[0]++;
 
     }
 
-    public static void relatorioDiario(String[] placas, boolean[] vagaOcupada, int[] horasEntrada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia) {
+    public static void relatorioDiario(String[] placas, boolean[] vagaOcupada, int[] horasEntrada, double[] tarifaBase, double[] tarifaHora, double[] valorTotalArrecadado, int[] tempoPermanencia, int[] saidasTotais) {
         int totalVeiculos = 0; 
         for (int i = 0; i < vagaOcupada.length; i++){
             if (vagaOcupada[i]){
@@ -259,7 +267,7 @@ public class Main {
 
         System.out.println("\n===== RELATÓRIO DIÁRIO =====");
         System.out.println("Total de veículos que entraram: " + totalVeiculos); //done
-        System.out.println("Total de veículos que saíram: " + totalVeiculos); //pendente
+        System.out.println("Total de veículos que saíram: " + saidasTotais[0]); //pendente
         System.out.println("Tempo médio de permanência dos veículos: " + (tempoPermanencia.length > 0 ? resultado : resultado2)); //done
         System.out.println("Valor total arrecadado: R$ " + valorTotalArrecadado[0]); //done
 }
