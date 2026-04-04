@@ -253,14 +253,18 @@ public class Main {
         }
 
         int mediaPermanencia = 0;
+        int contagem = 0;
         for(int tempo : tempoPermanencia){
-            mediaPermanencia += tempo;
+            if (tempo > 0) {
+                mediaPermanencia += tempo;
+                contagem++;
+            }
         }
         
         double resultado = 0;
         String resultado2 = "";
         if (tempoPermanencia.length > 0) {
-            resultado = (double) mediaPermanencia / tempoPermanencia.length;
+            resultado = (double) mediaPermanencia / contagem;
         } else {
             resultado2 = "Sem veículos registrados";
         }
