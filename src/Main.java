@@ -45,10 +45,10 @@ public class Main {
                     registarVeiculo(sc, placas, tiposVeiculos, horasEntrada, vagaOcupada);
                     break;
                 case 3:
-                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora);
+                    registrarSaida(sc, horasEntrada, placas, tiposVeiculos, vagaOcupada, tarifaBase, tarifaHora, valorTotalArrecadado);
                     break;
                 case 4:
-                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora);
+                    relatorioDiario(placas, vagaOcupada, horasEntrada, tarifaBase, tarifaHora, valorTotalArrecadado);
 
             }
         } while (opc != 6);
